@@ -5,9 +5,9 @@ The main Notion website can be found at http://notion.sf.net
 
 ### Sections
 
-* New (prospective) user? [Take the Tour]!
-* [Configuration]
-* [Application-specific tweaks] 
-* [Development]
-* [Script collection] 
-* [Licensing FAQ] 
+* New (prospective) user? Take the Tour!
+* [[Configuration]]
+* Application-specific tweaks
+* Development
+* Script collection 
+* Licensing FAQ 
