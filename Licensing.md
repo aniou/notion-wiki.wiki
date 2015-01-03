@@ -30,7 +30,7 @@ name or version number from the original software''). The extra restrictions in
 the Ion license only apply when the software is distributed under the 'Ion'
 name, so this exception would apply.
 
-Ion3 was previously [[http://packages.debian.org/lenny/ion3|available]] in Debian
+Ion3 was previously [[available|http://packages.debian.org/lenny/ion3]] in Debian
 under this license, but only in the non-free section. 
 
 ## So why is Notion still in Debian's non-free repository? 
@@ -71,7 +71,7 @@ If we want to make Notion LGPL, we would plan to do it following these steps:
 ## List of patches since license change 
 
 The license change was initially done in commit
-`6ca4872bd06b20a7f80ac98223f98614be276a76` at 2007/04/27 (though at that time it
+6ca4872bd06b20a7f80ac98223f98614be276a76 at 2007/04/27 (though at that time it
 looked a bit more like a trademark provision). There are almost 300 commits
 between this change and the abandonment of Ion around 2009.
 
