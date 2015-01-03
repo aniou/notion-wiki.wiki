@@ -2,7 +2,7 @@
 - [Why such a strange license?](#why-such-a-strange-license)
 - [How does this affect us?](#how-does-this-affect-us)
 - [Does this make Notion non-DFSG-free (non-OSD-free)?](#does-this-make-notion-non-dfsg-free-non-osd-free)
-    - [So why is Notion still in Debian's non-free repository?](#so-why-is-notion-still-in-debian-s-non-free)
+    - [So why is Notion still in Debian's non-free repository?](#so-why-is-notion-still-in-debians-non-free-repository)
 - [Do we want Notion to be pure LGPL in the future?](#do-we-want-notion-to-be-pure-lgpl-in-the-future)
 - [Can we legally make Notion LGPL? How?](#can-we-legally-make-notion-lgpl-how)
     - [List of patches since license change](#list-of-patches-since-license-change)
