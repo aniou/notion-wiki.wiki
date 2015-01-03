@@ -3,7 +3,7 @@
 
 ## Themes 
 
-You can switch themes from the **F12** menu. When changing the theme it will ask you whether you want to persist this. 
+You can switch themes from the `F12` menu. When changing the theme it will ask you whether you want to persist this. 
 
 If you want to do this manually, add `dopath("themename")` to your `~/.notion/default-session--0/look.lua`
 
@@ -13,13 +13,13 @@ The notion configuration files are Lua scripts.
 
 ### Debugging 
 
-when you 'print' something in a lua script, it will typically be written to ~/.xsession-errors . To get your debugging lines to show up immediately instead of being buffered, do an 'io.flush()' after printing.
+when you 'print' something in a lua script, it will typically be written to `~/.xsession-errors`. To get your debugging lines to show up immediately instead of being buffered, do an `io.flush()` after printing.
 
 ### Finding windows id's and X properties 
 
-Get a list of all windows with id's: xwininfo -root -children
+Get a list of all windows with id's: `xwininfo -root -children`
 
-Get the X properties of some window: 'xprop -id <id>' or just 'xprop' to choose the window with the mouse
+Get the X properties of some window: `xprop -id <id>` or just `xprop` to choose the window with the mouse
 
 ### Snippets 
 
@@ -27,8 +27,10 @@ Snippets of lua code for inspiration and future reference:
 
 Get the first WScreen and resize it:
 
-    screen = notioncore.find_screen_id(0)
-    mod_xinerama.update_screen(screen, {x=0,y=0,w=1800,h=1000})
+```lua
+screen = notioncore.find_screen_id(0)
+mod_xinerama.update_screen(screen, {x=0,y=0,w=1800,h=1000})
+```
 
 # Examples 
 
@@ -36,7 +38,10 @@ Get the first WScreen and resize it:
 
 You can remove a keybinding with
 
-    kpress("F3", nil)
+```lua
+kpress("F3", nil)
+```
+
 
 ## Mouse behavior 
 
@@ -44,7 +49,9 @@ You can remove a keybinding with
 
 By default, the window under the mouse automatically receives the focus. To disable this:
 
-    notioncore.set({mousefocus="disabled"})
+```lua
+notioncore.set({mousefocus="disabled"})
+```
 
 ### Disable 'warping' 
 
@@ -52,14 +59,19 @@ By default, when switching the focs to another window through a keybinding, the 
 
 There's 2 ways to disable this: either simply turn it off:
 
-    notioncore.set{
-      warp=false
-    }
+```lua
+notioncore.set{
+  warp=false
+}
+```
 
-Or override the 'region_do_warp_alt' hook with an implementation that does nothing except returning 'true':
+Or override the `region_do_warp_alt` hook with an implementation that does nothing except 
+returning `true`:
 
-    function do_warp(region)
-      return true
-    end
+```lua
+function do_warp(region)
+  return true
+end
  
-    notioncore.get_hook('region_do_warp_alt'):add(do_warp)
+notioncore.get_hook('region_do_warp_alt'):add(do_warp)
+```
