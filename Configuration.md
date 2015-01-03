@@ -1,7 +1,9 @@
 **migration from old notion wiki in progress - content is not finished yet**
 ----
 
-## Themes 
+[[_TOC_]]
+
+## Theme[[_TOC_]]s 
 
 You can switch themes from the `F12` menu. When changing the theme it will ask you whether you want to persist this. 
 
