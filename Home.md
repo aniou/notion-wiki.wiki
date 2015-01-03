@@ -8,5 +8,5 @@ The main Notion website can be found at http://notion.sf.net
 * Application-specific tweaks
 * Development
 * Script collection 
-* Licensing FAQ 
+* [[Licensing FAQ|Licensing]] 
 * [All wiki pages](wiki/_pages)
