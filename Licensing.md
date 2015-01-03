@@ -1,1 +1,375 @@
-TBD
+# Table of Contents
+- [Why such a strange license?](#why-such-a-strange-license)
+- [How does this affect us?](#how-does-this-affect-us)
+- [Does this make Notion non-DFSG-free (non-OSD-free)?](#does-this-make-notion-non-dfsg-free-non-osd-free)
+    - [So why is Notion still in Debian's non-free repository?](#so-why-is-notion-still-in-debian-s-non-free-repository)
+- [Do we want Notion to be pure LGPL in the future?](#do-we-want-notion-to-be-pure-lgpl-in-the-future)
+- [Can we legally make Notion LGPL? How?](#can-we-legally-make-notion-lgpl-how)
+    - [List of patches since license change](#list-of-patches-since-license-change)
+
+
+# Why such a strange license? 
+
+The original Ion author, Tuomo, did not want to support versions of Ion that
+were packaged by distributions with certain patches applied which he did not
+approve of. To prevent that, redistribution of the program under the Ion name
+is restricted.
+
+# How does this affect us? 
+
+Of course, because we do not use the Ion name, these clauses don't really apply
+to us. However, because of these clauses, Notion is no longer 'pure LGPL',
+which might for example cause problems when reusing 3rd-party components.
+
+# Does this make Notion non-DFSG-free (non-OSD-free)? 
+
+It does not appear so: the DFSG/OSD makes an explicit exception allowing the
+license to require derivative works are released under another name (the last
+line of section 4: ''The license may require derived works to carry a different
+name or version number from the original software''). The extra restrictions in
+the Ion license only apply when the software is distributed under the 'Ion'
+name, so this exception would apply.
+
+Ion3 was previously [[http://packages.debian.org/lenny/ion3|available]] in Debian
+under this license, but only in the non-free section. 
+
+## So why is Notion still in Debian's non-free repository? 
+
+Even though Notion is probably DFSG-free already, we have not yet put too much
+effort into convincing Debian of this, as for now we've been happy to be
+packaged in non-free and avoid the whole discussion. There is at least 1 person
+in Debian who feels the Ion license goes beyond what this DFSG clause allows,
+see http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=544848
+
+# Do we want Notion to be pure LGPL in the future? 
+
+Yes. Right now getting Notion started without regressions for existing Ion3
+users and gaining some momentum was more important, but we definitely would
+like to go back to pure LGPL in the future. The problem is that we want to do
+this without regressions, and that might be a rather colossal task - perhaps
+not worth the effort.
+
+# Can we legally make Notion LGPL? How? 
+
+Yes. Of course we cannot just change the license, as we would need the
+copyright holder of the original code to allow this. While he (Tuomo) was
+approached and did not express any objections, he also did not give his
+explicit permission either. 
+
+If we want to make Notion LGPL, we would plan to do it following these steps:
+
+- Ensure all contributions (patches) to Notion are dual-licensed LGPL and Ion license.
+- Take the latest version of Ion that was still LGPL
+- Carefully inspect non-LGPL patches to this version of Ion. 
+- If losing those changes would cause any regressions:
+  - Contact the author of that patch and see whether he would be willing to (also) 
+    put that patch under the LGPL
+  - Failing that, describe the regression in detail and include a 'clean room' 
+    fix of the issue in the LGPL version.
+- Apply all Notion patches to this LGPL version of Ion
+
+## List of patches since license change 
+
+The license change was initially done in commit
+`6ca4872bd06b20a7f80ac98223f98614be276a76` at 2007/04/27 (though at that time it
+looked a bit more like a trademark provision). There are almost 300 commits
+between this change and the abandonment of Ion around 2009.
+
+This is a (very) rough overview of the patches that would need to be 'ported':
+
+```
+d6dee0f6d590db68fba19a3ce4f96af32354e124
+e75c2c5a6e5b9b1b553bbc67cb222a465dcf0fd3 Not relevant
+d5d1eea48192016a245b5aacbc2973d37a814774 By Etan Reisner
+ac5f2429ad3ad5c552236885f8b503242a862b8e By Etan Reisner
+18cc135531d15655fb7e11210a0b05a91a456d95
+6fa41262bbb40d6565cfaf41dc5bb4dcfb312e10
+084cc8e8b2cffe7f633295f24c76edf5aad9a7d3
+be3d7d0bdddba83636bd0686460ff1d3f4defa1c
+2e5728da81748388c350edb86b6bd67fd01b626c
+fc4e1e4a4ef9d17858c960ee97ccacdaf27ac5cb
+c0a0f386bf0fdc596ac1f472efcc0df5de30cf36
+0d42aae41997eadcf25a34b981905d47cdddaa02
+a41c4499f8d5738de3f32a433d2d9a31468861a1
+2f8f8bef1817269b460a36dbdeeaaa475200f745
+6a59f85eb6bd4e0610447e23d6279c81cf96b0ce
+cfb9ddb9bfa8d7a80b7c2e27d6492a2e494d7555
+8bee5525ef13d13b606b3b11e11346c80a02d3f4
+1db909559518989f7b4130df53b7ef3c4bd76b74 Not relevant
+33b2d133b963dfcec4e2588f35f47ae6ae955b3c
+145ba71932ea80effb79899177204f6c8c9b641f
+9777a3c585a97278a85976a489557052bf1d33cd
+02983473c290024a29663d09853f4657cb7fc4a4
+13821bcf0c8d87178c3820721de88cd493ed937b
+cc067e1df6e970764e79c352592dbe84dc6bf2ab
+9107340b3e8fbfd131a00b5e0196b0c06e3dfed5
+8d9a14470a37e70581ab5abdd0d8afa62f1e6a05
+7b9c2576f4b687650237d751483fe4fc9d939c12
+e59c09c2e8b7ea1298a165e72b7c2ddff83b3637 Not relevant
+3625ffc5b4271803b328264fd29a2cbf7b6ba8b6
+6be40d3a49b61493266a01190877af278e52288c
+6c358d8dc331963a21d45b2d3bd06095d0987a8e
+e2dba086c5c2a379edcf01f417a6104525ea82bc
+29896191c33424a3802ca77aec3e77959f2d7d4e
+445464053f88d5d43b49748c13a3d0a9741a4636
+2f21bd70da727fff7fbf12299bee45323a797253
+12e0a457be2799cbaf105350786fd220217b0227 By Aron Griffis
+2cc70327c3193dc13737a076e5f167cd904445a8
+fc4e0fb4094091d7f173ee1e677ba0729e7e9b56 Not relevant
+3c1d129f526f33ec8d0d5db7a872aa292f5a56e2
+c885421fe225f5448aa1481785875b2e412e7b71
+5ab28e89dc2ddd294cef0a368573dba4591b5ed3
+67b617f12606d02e02b533443bf9de271266cc9b
+0a13d3fa85ba9d7df73b11ef05264aceae0ebb85
+c186e9fa242a1a17fdc34a0bb270d902820a4376
+18c831ce69253e2fdda9cd7d43847d7cba41af39
+8ac39417e49c4f46e783d12a2e39c79fbb31f671
+12390139565e27a5a5985adebe4955d6f01552a3 Not relevant
+85945750e7840fee2f5f4c22f1a377eb6bbdebc4 Not relevant
+d7a6f03b5f5bbc092d1b163e7b30b33887a97620
+bdb28c7ee5406925ca1ca278e95ed707a6c223e1 German translation by Nicolas Schier
+5c1bb92f031129b3579d5c158af693e8f9c95727
+485cefaf50ec46af256d5e452d474eb390e95026
+2a4b5a35c5b35e8ef018f748fa3ad4a9cd357d24
+c7f133bd67b451bafc272bc1bb408e45030a5017
+7a1416132bd4272215c052f7e9ca93362d2d14b7 By Aron Griffis
+c9c73de28c0eed72bbb74c31d8f44c9bbafffa9e Not relevant
+4c830a82caedd834c64a0ef002833e3adeaca1dc
+a1f0ca29fc02ca3672ca0e970a48a49a9cea5006
+618fe53d0488c52cecd091ca9c058207f989fc9f
+00c6a6a8d4419db5c3f3085a641017fe43a3f49a
+db58682d4a088f8f608430f881efdf2ba8f29552
+9497d4d89d8520b1f4fc1fa00a295bdbbd47e240
+bf588c7d315738911743955365e1eebebb0d8ef7
+6af32a737b1e093ca22b2577e863200729ad1ee4
+85e3cabe0821cf61acf3a55bd85621896ef995db
+04edbea369bec3a97b2420c99f31144767dc1bd7
+f7df096318439a6fb08b6eb8d0fc549b680953a8 Not relevant
+ca1ebeb30353e62cc6016dc6d6b3706409bd51ea Not relevant
+06c9f8e0cb0a0f43b2efa4d91b3bb5e3aec78566
+02c73b544e4e2401e7ac89bb95611f87708d6ac8
+2617a1e1f5a3d6896716cf72b0fd5eb7e81b9ab0
+d6eb325e2cce2e370f8e24f6f539b067500c35ab
+4e67e62fe010dcf96598d6a3e1984d0d56b5f99f Not relevant
+8f4a45e4149b13eb371fef17625ea5f2acc48426
+454f798ab31b92b79928bb5b4e8e7e3749d64b7f
+c82aea72125748ac3d24163d5d4b1eeddd7f71b4
+b4560c4d1e9bbec606c85516a81b38bbfe2b0cc0
+beefe9bcbd7920c01ee82d81a95c2e56053c81d8
+5cf8dd880d6bf46929e90967c777d292b3752d64
+489a950aaca16192ceefb42051c36cd31aa556cf
+dceb0a3df498f6ce093b94bd3a59272f96eecdaf Not relevant
+314c4d21cd24154124aa1dbdc5cbeeee14515337
+08ecb2b5f3b0f609eb2e6177239a63f9c28c0adc
+3d7ce56355fb960aeac6e8cad394e0e2c51f1f36 Not relevant
+d525d9e7e1aff5e5133b939d3378333f35053fee
+ce2fcc3b51c02692f8965547d9a555cb92e6ad54 Documentation only
+c91bc19e9ffeb4197c3a01f14e3215967a669242
+fdf4d6c0f496f5ce85f5772876da54a1131c33e0 Documentation only
+665d1d6da9588e1f904f37ff687da4f1d8916db2
+76309c707697ad91825fdbdad2bca65e2842e909
+4b047bb1f129b090a1f3a80681bdba553cffb645 Not relevant
+b97565d06b735a31eced6d9f3ac2d750db5961bf
+99d83f3c28af80e2c9de09a5a6a5bed883813f55
+70a8e49337f239a9ba2a498ce8f8b0717b9699cb
+341c1265fa3250c0b4bebb12388e3d80a4a6d95a Not relevant
+b530bda7f36bcc5efb6d96d0672fa89457ccbecb
+744f78b0abb5091be8a21f7bfe1084392a22fd22
+23c0bf622e8a23911aaabf3da3dea9da76ad05ef
+5c03337d574c79abdc3722541ee198e19a9c9803
+526a7d6447617c42a945367efec7b13b686cd588
+43c4c876172e59d8758ac295b57e449134d9aca8
+de0db1c4d9b58a174db53fe2b2a7910acd5c293a Not relevant
+c0e29e3baddcab28e881033b4a9806377de679f5 Not relevant
+630b622288a1f99f0b6e9cfb472eee496f13b1b7
+82d9b59b25c56605ec0d38408650575598e46d2e
+0152c72744037a02c6f50b13b1d7cf706cbf04ca
+db03f03635b550a68656513477344ae0407fdaee
+7c29f16cc6d28dfa4fdb27a3f797313b52b6a56b
+bf9cc423fa261eacdc78f65f1a0d69e0737c42db Not relevant
+f2188fe896ec42fb439b25c742730742be74a5a8
+3bfa009d001f02fc4a6ea2a1a677eb4b7f2e4989
+ef7f80eefb1d221af6b4ff5a15602b51dc10465e
+a6f962b73fd9bd8a9446e2ec152b5b4a464ec0a9
+817236fcac31b8470eb7c86f0ca8af3e2ca615ca Documentation only
+7b8658dad37079426df675fd5778404e0a7181a9
+4a0cc77130b546c3e0ce633dab88feaf951bff3c
+15058ce8aecf9d699700363a4bcb7becfd8c4c66
+cc8a7b7aaa5d2b56513e6f1adccb02cc3b2d24e0
+0b280ee896001f0ddee82f66cefd16749d5f8e5c
+a1f03b86868dcea2a0852cbed22bcad1b8f5903f
+481aaca5e60902189d6e52de56ef93fb2b02e426 Not relevant
+8ded8c6db91ac7e00355c7d0d4132302a8d01fb0
+516680e4c0dd41ef563e4657b29560867a79c4f4
+2f697599dbdef1e7517aa1deee1cd827315f3fa3
+05524f2b2f794ec4af48bb5347d63f91a9a9ec26 Not relevant
+82580df06306f2d09f17ea0d6e419369100d9143
+406b0835adc8112620cc1868af9d9d5334fc89b0
+89a99289f5cdbe87a9034ba7d15195598bef33f5
+03df275a073be58f7ea341489913f96341c4a080
+f1f909a9df57607995ebd41b3ca18767ed5c2eb6
+01e6ccbebf963a3e8d23ff1ac9de3db5982bfab7
+d5adea08b3d73916bc723d285482eecfd98001a3
+cef30914e44309d0d529049c859c8b64cc219b19
+2d51c14c4b6e7a7f750abb322afad0199a6db326 Not relevant
+ee52661700793253337b0f4523dcff88fd05e598
+c86fdc5f5cd14e911ce79ec1cb990647d4a06533 Should be obvious
+c6b1aedf16a80e8a84fb1f813afa04df8511868f Not relevant
+e5ed95260d6a6a69e25f7d9184cb473cb563c6d6 Not relevant
+ca345d42f5e741e7a76ee48d8a9e9c5d1c4fe1be Not relevant
+5d4ae95c6e383b84d16a22ed0233a4abbcd97233 Not relevant
+df2d352ac9c13e1f3afb09b844a71a035d422e16
+fadd2f45003b66ced2539dae199a9460f9ce9875
+4c15296fef1d6b52ecdca61dcf2c34945eaebf7a
+6501a8ca5ed00c3d1624b50514f0ac66deea3782 Not relevant
+7e2dbc825a384903c4366ac57662beef31b22048 Not relevant
+d250d5766bfd11624ae7a85a88af85783019a80c
+abf46ffecae48d0f6bcf9558821616281c9bad64
+07373ebc7b1e43db87dff9bdebad79d6f42c1325
+e588f8d5f98757256ef6b248fd92d594426f90d7
+0b69706421965b664062262de4ed571c2c6f7430
+708e6a8146a527aff13c62d9606d8677534f87b3 Not relevant
+27f077422fe36f782c9bbf35635f50331e5e8715
+31b0afde70816a94bff70cd521ea438c184dbb6e
+c7aaaed3e567aee89ec445b136602ef299cf27df
+6e1e217104dda11dab0efaa07571fb21d4c88822
+7efdc8a3f411a307a67a4628e7193c99feaf873c
+4dc01be2bf0149a453b3b22f7ec65dbfb8281706
+b127c37776531b930c0514f639a8c51dfcf292ea
+a4d49786184869e10cc2bc417c2cf05513fd844a
+06df9baa27a2a0863d33fc2800b7be88052a945b
+f1a7564d7a2a531fe435aea74d5028d2f13ff367
+6c11f4862ace8822517ed90fd01e955eee40fc74
+9d25793c324b9c51c8ef81968443e1a3ec97c7ab
+43bf336fd08a58a0ff35d9325d755b3dafadf221
+b37bc29db99fb8ecd42321f406acc596ae06edac
+2cb49c54360c1ea2d1b4cd077a5e8ae9ecfa12be
+5279eb46141dc5fef99e88e6fe777f040206e124
+97f9ec1ba062f65e1b4138841b7a12e73edef3c8
+f5776d9c3744a0d32b18b9a6661640032881731a
+d1e96bc4a3e0252c6f58d65fccaba5522bf2fd8e Documentation only
+252bdd19479eb5b546c366d9404e9b56d371d41e Not relevant
+884211ce28cf05cf73ffe2a0eeef6839437726ea
+d4383ce75cb2ef4497c700eb6783069599cc97a5
+4157b0f26c49f5db930b096a04e660e52bfebf8f Not relevant
+1ae68ddbe1853e5407ec6c42cb6a8562a0db717b
+062493289e345592df8361fd8ab3d7773a7ab5b5
+e8866515860d9105dd741c966b271ab35dbebb00 Not relevant
+cd890667c4a2921da90289c8b5a8c5a2a094dfb3
+a2c696a8b95e444d6457b70a6332cfee15412fb1 Not relevant
+50a6710eca32f16b4cffc70f12989d5eaee34a24
+210dff835def5b60169edb76fea6e67544268640
+2c2bfae7b58a8a036caa19ae3e2afe3c6fa4796c Not relevant
+46527539ac0670ad3da2e846d4b0aaf65d049645
+6073e427b7f44c6b5f34ccdb837d92089ca3bd0a
+391264f11a4d7cadbc797c01a7d893159212cc7b Not relevant
+556640774782aee86e5e43aa0a224a1dcadfdb12
+12bad7b2a348c813ffbf9cab0279b5dad475a629
+16bf6d020b5ef7f1996727b4e9cb6781e53a4a45
+c6a03fc8ddabb663309737c2d871fa794c6571b0
+d2e57154353b5d3d6d7b65d1d3c2c9e8b386ef32 Not relevant
+ec64f2e9987a993daaada5be63dc8da180e1685f
+c3bbc1ff02bfe150ffc1d3cf66d4710ebf0fba48
+d6ed7a63167f7b83e07fcf9f30bf2f36695ada9d 
+a48e62866ee2076133122cfadb9e4a99eba36fca Finnish translation
+152655ec1ed1d15b1a72f208acf6a42a5c23b7d4 Not relevant
+4cafbc5beea053df3a868f8e08475927a8f3a590 Czech translation
+09f41f5bd90ffb2ce30ac188c0d7c381eef1ada6 Finnish translation
+d99a24d9b0ae0e3511f1f7278cfb68aa17647597 Not relevant
+13696cde819c39977658ddb38c85fa42812a2589
+c8885b54da551e210347c52da6cccddf0392361b
+8eeb38111817c7d8d8079c8db70e65fd801176af
+099735f647f97ce6f886929ec50bc36793007e5a
+afa18c056399ff25d7309a78840b8f734c55a2ca
+74e9b778009a3d21bd3f2e8b86ccf1e016dcd152
+eac8de5f2b4fad9268286c26f7d15efd70fefffb Not relevant
+4fa69f52e04fa521041b5a4c9a7f312f5d4939c8
+347e1ed19d487d4cb0d802332152c851d295bcb7
+cbd42dfb24a763cf69538b760828c7ae0760c80b
+44ac8b49b1d2914ea3fff6a3b3f0f3d8af60334b Not relevant
+4c4c08d62f057c9be9858bce834e94314cd24978 Not relevant
+80a5e3e8b6ffd1ed636f550077aac5ad2d4118f7
+bd9db4006ea6c2cb2f1268c8a4b7178775cc7006
+fb7b16bc6a95d24b4a19c5f9bb3b088388e08fc1
+f565862dc15e324a8bea34086dd903d2ed4f66b8
+21a327b2b91ee2b4bcb01629ef4b56e0a729d414
+3597daa8b8e4ca040bfe94eee2528ade13eb8d94
+0f3e3310aac7713782fe1792f55d97175f0c31a9
+a6d0acf62b6a76f48a0484decfee954e1a4b735f
+c161fd8dea7c7f91c76625847462327096d166ed
+bea4eea854ee812e0f9121aa90a0881255df9a6f
+217db74b6b803774424fb0a1d7852cec73132d79 Not relevant
+86d104bb9cd04040e884ac77fb8623fd0e01715b Not relevant
+2e7446a9f06bac4ac024798511a0d992555c8b04 Not relevant
+ec36c3ace6f216824fffe1cbf86bbddb061ba89d 
+11f0beea5d4c8cf7c2ca81a1e07f3470ba72732e French translation by Pierre-Henri
+3f5fcd1df20bbca666b0802cd0035594e829088b Only documentation
+1665e51d8b9cbf887c98f9ceed82cc983a2e6530
+5d0935e90fe488f4e67eff8b9a1e7061a2de8ebc
+1fda21b8de47d3237b9cdba94de65bc3aeb648ac
+39d94709d34ce5f5177fd78708ea8e46b87cca9d
+716c74a3b1fc81a7466e8a90113ae9d8d0295c21
+8fc4dc324b5e42ab324bdf820d32cf8d1dc15a54 Not relevant
+35b0777bf014931dd2ac42f0b4a44993116e9716
+20d7bdac4069d66cb1f571b4b2b1e19693afb574
+0ff8d55054499eb4a7266b5461f85be5041faffd
+b0d11561708e46a47481e8a26c6699eb8f0e024a Should be obvious
+43e0d8880a2e0d36fc07477744e77685ffb802b0 Should be obvious
+f6224692a0a62b08d91581a85da0118928b29ea3
+9f1c56a80422e2efe66d65cdea7af96998c0cd0b Not relevant
+8e1d31f78f927d122eecc3ef70e22e1919151140
+a07199b1d58b216464c73cccdd856d9468402f57
+08d261e47996d348371b421af8cabaf08d710a4e
+a0780956c95893d2cf944158339a645e4dafc461
+acb5bef5aed480201f80dc7198bf59d238cd78e7
+ad2b11962b6e45153da848e5fda26ba4a4bedb5d
+efcaf6873f284167965d2f6be9ebfb3e6136b267
+2505401a50316f29187c39d8ac47d517d2bd751a Not relevant
+c13efc9335bf3ffc7c59dbcd194b434f856ac00e Only documentation
+13290be82a8c23ac2966dce6ed522ac9422646ab Not relevant
+5a850d336000306cc2ab2738d393841800388329
+8a4b2bd9b76311489c3ad31c6879227bad522767 Not relevant
+9105787d1a1d910db270adbdb57dae5b59cece79 Not relevant
+9df745f62aed9a0c29924f4bf2438df91c2b63c4
+e13ae75cb80c7c54a2c1dc3a7e80e34b607e1882
+f43bdaf5f9c525b92f2297daea4ced2cf3477b39 Not relevant
+d3b5e7f9e7f03bbcccd99de994aaba74632c521d
+b864e8bc0fef44ce833c6794911a208e643e231d
+ff712aaf07c10473b80b137dc64ddd7d2919a0e1
+89e6bdc7ad8984fc9befeeb3e146634fc0042193
+e7be435b03939e73af86e6eeebb85d61030267d6
+bdee9b29e781598345a3ee2c76686e7a0ae01c41
+e77c452da01084f4f8972e461ea5d34a3d698edc
+6673c372d1b1b4e85c08b64cec50c9d430667deb
+1a56e50736175ca807d9ed453823ed774861258e
+adbfdfc96d9e107e1a405c8bbe90b15429e1e3c3
+b4fcdbc70a886016cbdd5e4c5a7ffdbb0224681e
+599cb34881519268b02838bb9c00abed5b8db4c7
+ed49e9f8aa97cf8b3a4448b550e5341e72847e53
+6aca327430c64098ad93459e4fed9887fee9ed04 Not relevant
+4e0062312477f62fb6f43e287f488d40f5a2e4da
+ec1cb49ec58b8676b30c5d03380a620cfa06e885 Not relevant
+d437905b3939c917cfd7c569ae1f8e343ecd679a
+bc8bc204d60f7bf93923ec123de35c0321eace5d
+8045fa97c52ebb8d8b16b50c89040adc8f1c5487
+c5a36f5da2fbfc452bc4d42979f51fc6c6505f42
+f3073c76f6e346770e06b65331f583ee7f995923
+ea607fd335e17654ce3ae90a764171bd57a42afc
+eb8587cdd5ddc9e3930fca9d91360c6af84b0a7c
+b16366863fa566401e304e3a0321365b5438071d
+4db6ece2c6ee96fddbe919f0c84cdcc0e8c477e3
+398bde0483749692b6d2dae101a1c73c3c74566e
+cd7be2cb13f60eb4b43e4e312b92ddd6ca56d2a9
+20a415301e0a78dbf447cb486676fd6e890624f2
+239d8ebaaf98773c1e1b4e22c1bf2723dd60bacd
+75a1464592e10b81f535204d5b59d63aedceeb0f
+82d0ffc4468239d30eff38c1a7c31284de688b21
+38f3fb2bdba8dc531eef014e4dd2b919db9d484c
+27328496d3b3e374f6d0b4abe46e5a548ea60fca
+787067c5ff4f922ef0b30cfee8246eebcdf0892a
+0bfd72d742e6355056bf267d16896a872f7e1fa8
+997ef08fef8c901ddc1065d98ced3a4a985ce314
+77b9748dae91ace8a11c14ce1f09fa57eae02c6d
+```
+
+
