@@ -13,7 +13,8 @@ I'm assuming you have been able to install Notion, for example using the build
 instructions at [[Development]]. When you launch Notion for the first time you
 will be greeted with a screen resembling the following picture.
 
-![focus_left_small](/images/tour/focus_left_small.png)
+![focus_left_small](images/tour/focus_left_small.png)
+![zz](notion-wiki/images/tour/focus_left_small.png)
 
 At this early point we encounter the main difference between Notion and other
 tiling window managers, and also the reason we call Notion "static": Although
