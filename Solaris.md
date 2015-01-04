@@ -72,7 +72,7 @@ PATH=$PATH:/usr/X/bin ; export PATH
 exec /home/you/local/bin/notion
 ```
 
-Make your .xsession/.xinitrc executable:
+Make your `.xsession/.xinitrc` executable:
 
 ```
 chmod a+x .xsession
