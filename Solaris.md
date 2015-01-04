@@ -1,3 +1,10 @@
+# Table of Contents
+- [Building](#building)
+    - [Compiling with Sun Studio instead of GCC](#compiling-with-sun-studio-instead-of-gcc)
+    - [Setting Notion as the default window manager](#setting-notion-as-the-default-window-manager)
+        - [GDM (OpenSolaris, OpenIndiana and Solaris 11)](#gdm-opensolaris-openindiana-and-solaris-11)
+        - [Solaris 10 and older](#solaris-10-and-older)
+
 # Building
 Basically, build as documented on the main [[Development|Building]] page, but
 bear in mind:
