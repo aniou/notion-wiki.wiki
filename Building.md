@@ -25,24 +25,24 @@ cd notion
 ```
 
 If for some reason you don't have access to Git, you can get a source package
-from [[https://sourceforge.net/projects/notion/files]].
+from <https://sourceforge.net/projects/notion/files>.
 
 ## Installing the build dependencies 
 
 In addition to the standard C library headers and the GNU toolchain, you will
 need the following tools and libraries for building Notion.
 
-- Lua 5.1/5.2 interpreter and header files <http://www.lua.org/>
-- Xlib header files <http://cgit.freedesktop.org/xorg/lib/libX11/>
-- libXext header files <http://cgit.freedesktop.org/xorg/lib/libXext/>
-- libSM header files <http://cgit.freedesktop.org/xorg/lib/libSM/>
-- gettext <http://www.gnu.org/software/gettext/>
+- Lua 5.1/5.2 interpreter and header files: <http://www.lua.org/>
+- Xlib header files: <http://cgit.freedesktop.org/xorg/lib/libX11/>
+- libXext header files: <http://cgit.freedesktop.org/xorg/lib/libXext/>
+- libSM header files: <http://cgit.freedesktop.org/xorg/lib/libSM/>
+- gettext: <http://www.gnu.org/software/gettext/>
 
 If you want to build the mod_xinerama and mod_xrandr module, which provide
 enhanced multihead support, you will further need the following libraries.
 
-- Xinerama header files <https://sourceforge.net/projects/xinerama/>
-- Xrandr header files <http://www.x.org/wiki/Projects/XRandR/>
+- Xinerama header files: <https://sourceforge.net/projects/xinerama/>
+- Xrandr header files: <http://www.x.org/wiki/Projects/XRandR/>
 
 On a Debian based system, these dependencies are provided by the following packages.
 
@@ -101,12 +101,17 @@ I think it would be interesting to see whether we could turn mod_statusbar into
 - announce on freshmeat.net
 - announce to packagers/distributions:
   - Solaris: Jeff Sipek
-  - Gentoo: Michael Weber (xmw), <http://packages.gentoo.org/package/x11-wm/notion>
-  - Arch: Sergej Pupykin, <https://www.archlinux.org/packages/community/x86_64/notion/>
-  - Debian: sponsored by Axel Beckert (XTaran), <http://packages.debian.org/search?suiteall&arch=any&searchon=names&keywords=notion>
-  - Ubuntu: automatic through Debian, <http://packages.ubuntu.com/search?searchonnames&keywords=notion>
-  - OpenSUSE: Togan Muftuoglu (toganm), <https://build.opensuse.org/package/show?packagenotion&project=X11%3Awindowmanagers>
-  - NetBSD: wiz, <http://pkgsrc.se/wm/notion>
+  - Gentoo: Michael Weber (xmw): 
+    <http://packages.gentoo.org/package/x11-wm/notion>
+  - Arch: Sergej Pupykin: 
+    <https://www.archlinux.org/packages/community/x86_64/notion/>
+  - Debian: sponsored by Axel Beckert (XTaran): 
+    <http://packages.debian.org/search?suiteall&arch=any&searchon=names&keywords=notion>
+  - Ubuntu: automatic through Debian: 
+    <http://packages.ubuntu.com/search?searchonnames&keywords=notion>
+  - OpenSUSE: Togan Muftuoglu (toganm): 
+    <https://build.opensuse.org/package/show?packagenotion&project=X11%3Awindowmanagers>
+  - NetBSD: wiz: 
+    <http://pkgsrc.se/wm/notion>
   - RedHat/Fedora: Jeff Backus, currently waiting on the Fedora legal team
   - Slackware: ?
-
