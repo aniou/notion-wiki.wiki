@@ -252,7 +252,7 @@ workspaces is achieved via the following bindings.
 
 So pressing either META+1 or META+comma brings us back the workspace from the
 previous sections. Note that the bindings discussed in the
-[[previous section|#moving-a-client-between-frames]] also allow you to move
+[previous section](#moving-a-client-between-frames) also allow you to move
 a client between frames on different workspaces.
 
 ## Creating your own layout
