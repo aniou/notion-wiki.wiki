@@ -1,4 +1,35 @@
-#Introduction
+# Table of Contents
+- [Introduction](#introduction)
+- [Getting started](#getting-started)
+- [Preliminaries](#preliminaries)
+- [Basic key bindings and concepts](#basic-key-bindings-and-concepts)
+    - [Getting help](#getting-help)
+    - [Moving around](#moving-around)
+    - [Launching programs](#launching-programs)
+    - [Tabs](#tabs)
+    - [Moving a client between frames](#moving-a-client-between-frames)
+        - [Tagging](#tagging)
+        - [Using the 'Attach' query](#using-the-attach-query)
+    - [Workspaces](#workspaces)
+    - [Creating your own layout](#creating-your-own-layout)
+        - [Creating new splits](#creating-new-splits)
+        - [Resizing frames](#resizing-frames)
+    - [The main menu and saving the current layout](#the-main-menu-and-saving-the-current-layout)
+    - [Toggling fullscreen mode](#toggling-fullscreen-mode)
+    - [Toggling vertical/horizontal maximization](#toggling-verticalhorizontal-maximization)
+- [Configuration](#configuration)
+    - [Changing key bindings](#changing-key-bindings)
+    - [Specifying that a certain program should always be in a certain frame](#specifying-that-a-certain-program-should-always-be-in-a-certain-frame)
+        - [Renaming frames](#renaming-frames)
+        - [Determining the name of a client](#determining-the-name-of-a-client)
+        - [Creating a winprop](#creating-a-winprop)
+        - [Another example: Filling some frames with xterms on startup](#another-example-filling-some-frames-with-xterms-on-startup)
+- [More advanced configuration](#more-advanced-configuration)
+    - [Adding a custom 'quicklaunch' menu](#adding-a-custom-quicklaunch-menu)
+    - [More Scripting](#more-scripting)
+
+# Introduction
+
 Notion is an interesting, 'different' Window Manager for Linux (and other
 systems that run X, such as [[Solaris]]). It implements some good ideas on
 human interface design not found in most other window managers.
@@ -8,7 +39,8 @@ the keyboard and rarely touching the mouse, I will initially describe how to
 use Notion using a mixture of those. Advanced users will probably prefer using
 the keyboard for more tasks.
 
-#Getting started
+# Getting started
+
 I'm assuming you have been able to install Notion, for example using the build
 instructions at [[Development|Building]]. When you launch Notion for the first time you
 will be greeted with a screen resembling the following picture.
@@ -26,7 +58,8 @@ your screen and windows will be automatically moved and resized to fit into
 this layout. The layout can be easily manipulated, but will never be
 automatically altered by any program.
 
-#Preliminaries
+# Preliminaries
+
 Below we use the following terminology. It is the standard Notion terminology
 also used in every other available documentation, so we'd better get used to it
 right away. :) 
@@ -39,15 +72,18 @@ right away. :)
 
 - A workspace is what you might know as a (virtual) desktop.
 
-#Basic key bindings and concepts
 
-##Getting help
+# Basic key bindings and concepts
+
+## Getting help
+
 Whenever you are in doubt about the bindings, just have a look at the man page.
 
 - Pressing META+F1 brings up the man page.  It contains a commented list of all
   available key bindings so that you should never get lost.
 
-##Moving around
+## Moving around
+
 Now that our screen is already split up in some way let us see what we can do
 from here. Looking at the title bars of the two frames you notice that one of
 them has a darker color, indicating that it is the currently selected frame.
@@ -69,7 +105,8 @@ Pressing META+Tab again returns the focus to the frame on the left.
 
 You are almost certainly bored by now so let's bring some clients into the game.
 
-##Launching programs
+## Launching programs
+
 A common task is to open a new terminal. 
 
 - F2 launches a new terminal.
@@ -104,7 +141,8 @@ readline bindings (CTRL+A to go to the beginning of the line and so on).
 You will now wonder what happens if we start a second program in a frame that
 is already occupied. So let's find out.
 
-##Tabs
+## Tabs
+
 If you have ever used another tiling window manager you probably expect some
 sort of dynamic splitting to happen whenever two clients would otherwise occupy
 the same space. This is not what happens in Notion however. As mentioned above
@@ -146,7 +184,7 @@ Pressing 1 will select the first tab.
 
 ![t1234_f2_small](images/tour/t1234_f2_small.png)
 
-##Moving a client between frames
+## Moving a client between frames
 
 A client is bound to the frame it was originally launched in. Occasionally you
 will want to move a client to another frame. There are 3 methods to achieve
@@ -159,6 +197,7 @@ this:
 The latter 2 methods are described in more detail in the following sections:
 
 ### Tagging 
+
 - META+T tags a client.
 - META+K A attaches the tagged client to the currently selected frame.
 
@@ -175,6 +214,7 @@ first frame and press META+K A.
 As you see the second terminal has been attached to the first frame. 
 
 ### Using the 'Attach' query 
+
 The second method to attach is the following.
 
 - META+A brings up the "attach client" query.
@@ -189,7 +229,8 @@ terminal.
 
 Like all queries, this one also supports tab completion.
 
-##Workspaces
+## Workspaces
+
 Of course Notion has support for multiple (virtual) desktops, referred to as
 workspaces in the Notion terminology.
 
@@ -211,15 +252,17 @@ workspaces is achieved via the following bindings.
 
 So pressing either META+1 or META+comma brings us back the workspace from the
 previous sections. Note that the bindings discussed in the
-[[#Moving_a_client_between_frames|previous section]] also allow you to move
+[[previous section|#moving-a-client-between-frames]] also allow you to move
 a client between frames on different workspaces.
 
-##Creating your own layout
+## Creating your own layout
+
 Let's return to the layout we've started with.
 
 ![focus_left_small](images/tour/focus_left_small.png)
 
-###Creating new splits
+### Creating new splits
+
 There are three basic commands to alter the layout and create your own.
 
 - META+S splits the current frame vertically.
@@ -236,7 +279,8 @@ Using these bindings you can introduce arbitrarily complicated layouts.
 
 This particular layout will be of limited use, but you get the idea. :) 
 
-###Resizing frames
+### Resizing frames
+
 In addition to introducing new splits you can also resize existing frames. This
 can be achieved by dragging the borders of a frame to the desired position or
 using the following key bindings.
@@ -250,7 +294,7 @@ using the following key bindings.
 It would be silly if you had to recreate the layouts of your workspaces
 everytime you restart Notion. So let's look at how to save them.
 
-##The main menu and saving the current layout
+## The main menu and saving the current layout
 
 - F12 brings up the main menu.
 
@@ -266,7 +310,8 @@ In fact the layout is also automatically saved whenever you restart (or exit)
 Notion using the "session/restart" (or the "session/exit") command from the
 main menu.
 
-##Toggling fullscreen mode
+## Toggling fullscreen mode
+
 Sometimes you will need to maximize a window instead of having it confined to
 the size of a frame.
 
@@ -281,7 +326,8 @@ Toggling fullscreen mode on a client that is already in fullscreen mode will
 return the client to its original frame and destroy the "workspace" that was
 created.
 
-##Toggling vertical/horizontal maximization
+## Toggling vertical/horizontal maximization
+
 Instead of putting a client into fullscreen mode, you can also maximize the
 frame it is in horizontally or vertically by using the following bindings.
 
@@ -289,6 +335,7 @@ frame it is in horizontally or vertically by using the following bindings.
 - META+K V toggles vertical maximization on a frame.
 
 ##'Sticky' windows, scratchpad and dock
+
 Notion has no support for 'sticky' windows (windows that seem present on each
 workspace you switch to).
 
@@ -299,14 +346,16 @@ the 'scratchpad' (...) and mod_dock (...).
 TODO describe those in more detail :).
 ```
 
-#Configuration
+# Configuration
+
 There is almost nothing in Notion that you cannot configure. The default
 configuration files can be found in the subfolder `etc/notion` of the
 installation directory (for example `/usr/local/etc/notion`). Before modifying
 a configuration file you should create a local copy of it in the folder
 `$HOME/.notion` and only modify this local copy.
 
-##Changing key bindings
+## Changing key bindings
+
 All of the key bindings discussed above can in fact be modified. First the META
 and the ALTMETA key are defined in `cfg_notion.lua`. The bindings for moving the
 focus between frames are defined in `cfg_tiling.lua`. And most other bindings are
@@ -337,7 +386,8 @@ After saving the file the changes will not become effective immediately, but we
 need to reload the configuration first. This is achieved by invoking the
 "session/restart" command from the main menu.
 
-##Specifying that a certain program should always be in a certain frame
+## Specifying that a certain program should always be in a certain frame
+
 The static layouts Notion supports only reveal their full strength when the
 programs respect the layout you have created for them. This is achieved using
 a "winprop", read "window property". 
@@ -350,7 +400,8 @@ bindings for splitting and resizing frames introduced above) a frame of a width
 that suits your browsing habits. For example, I use a frame that is 1000 pixels
 wide. Our goal is to tell Notion to always run our browser in this frame.
 
-###Renaming frames
+### Renaming frames
+
 We first give a name to the frame so that we can later refer to it in the
 winprop. Notion offers a Lua function to rename a frame. Lua is a scripting
 language that Notion uses to exposes a lot of its internal functions to the
@@ -368,7 +419,8 @@ current name, type the new name and hit Return.  Let's choose "browserframe" in
 this example. This is the name we will use in the winprop we are about to
 define. 
 
-###Determining the name of a client
+### Determining the name of a client
+
 As the second ingredient we have to determine the name of the window that the
 winprop is supposed to apply to. Every window has a "class" name and an
 "instance" name. To determine these for your browser, click and hold the right
@@ -387,7 +439,8 @@ names might be a little bit different in your case.
 Alternatively, you can look at the 'WM_CLASS' X property, for example with
 xprop. The first string is the instance, the second is the class.
 
-###Creating a winprop
+### Creating a winprop
+
 We have now determined all the data that we need to specify in our winprop.
 Copy the configuration file `cfg_notion.lua` to `$HOME/.notion` if you 
 haven't done so already and append the following text to it: 
@@ -404,7 +457,7 @@ This tells Notion to open all windows with class name "Firefox" and instance
 name "Navigator" in the "browserframe". Restart the session by calling
 "session/restart" from the main menu for these changes to take effect.
 
-###Another example: Filling some frames with xterms on startup
+### Another example: Filling some frames with xterms on startup
 Another very common use of winprops is to fill certain frames with instances of
 xterm (or your favorite terminal emulator) on startup. This way Notion will
 automatically set up your working environment for you!
@@ -416,9 +469,11 @@ flag. So invoking your xterm as `xterm -name foo` will create a client with
 "Class: XTerm" and "Instance: foo". You can now send this client to any desired
 frame with a winprop as above.
 
-#More advanced configuration
 
-##Adding a custom 'quicklaunch' menu
+# More advanced configuration
+
+## Adding a custom 'quicklaunch' menu
+
 Over time, i noticed that i was often doing F3,"mozilla-firefox",return.
 I figured that were to many keystrokes for such an often-performed task.
 I decided to configure a 'quicklaunch'-menu under F7. Basically, I stole that
@@ -439,7 +494,8 @@ defmenu("launchmenu", {
 })
 ```
 
-##More Scripting
+## More Scripting
+
 Notion supports powerful extension by Lua scripting. See
 [Configuring and extending Notion with Lua](http://notion.sourceforge.net/notionconf).
 
