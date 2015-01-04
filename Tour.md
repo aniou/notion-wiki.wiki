@@ -10,7 +10,7 @@ the keyboard for more tasks.
 
 #Getting started
 I'm assuming you have been able to install Notion, for example using the build
-instructions at [[Development]]. When you launch Notion for the first time you
+instructions at [[Development|Building]]. When you launch Notion for the first time you
 will be greeted with a screen resembling the following picture.
 
 ![focus_left_small](images/tour/focus_left_small.png)
