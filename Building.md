@@ -11,7 +11,7 @@
 
 These instructions are for Linux. 
 
-See [[Solaris]]/[[OpenIndiana]] for specific notes about building there.
+See [[Solaris/OpenIndiana|Solaris]] for specific notes about building there.
 
 ## Downloading the sources 
 
