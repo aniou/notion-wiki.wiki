@@ -85,10 +85,10 @@ With mod_statusbar, you may use
 
 ```lua
 defwinprop{
-  class # "stalonetray",
-  statusbar # "systray",
+  class = "stalonetray",
+  statusbar = "systray",
 }
-template#"[ %date || load: %load_1min ] %filler%systray"
+template = "[ %date || load: %load_1min ] %filler%systray"
 ```
 
 and start stalonetray with `stalonetray --geometry 10x1+0-0' --icon-gravity SE --background black`
@@ -99,8 +99,8 @@ makes them change frames. The 'acrobatic' winprop appears to help:
 
 ```lua
 defwinprop{ 
-  class # "Gimp",
-  acrobatic # true,
+  class = "Gimp",
+  acrobatic = true,
 }
 ```
 
@@ -109,9 +109,9 @@ MyPaint has some windows marked as 'transient' that should show up as separate w
 
 ```lua
 defwinprop{
-  class # "MyPaint",
-  transient_mode # "off",
-  ignore_net_active_window # true,
+  class = "MyPaint",
+  transient_mode = "off",
+  ignore_net_active_window = true,
 }
 ```
 
