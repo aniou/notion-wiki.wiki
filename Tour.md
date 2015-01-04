@@ -14,7 +14,6 @@ instructions at [[Development]]. When you launch Notion for the first time you
 will be greeted with a screen resembling the following picture.
 
 ![focus_left_small](images/tour/focus_left_small.png)
-![zz](notion-wiki/images/tour/focus_left_small.png)
 
 At this early point we encounter the main difference between Notion and other
 tiling window managers, and also the reason we call Notion "static": Although
@@ -62,11 +61,11 @@ You can move the focus:
 
 So for example pressing META+Tab moves the focus to the frame on the right.
 
-![focus_right_small](/images/tour/focus_right_small.png)
+![focus_right_small](images/tour/focus_right_small.png)
 
 Pressing META+Tab again returns the focus to the frame on the left.
 
-![focus_left_small](/images/tour/focus_left_small.png)
+![focus_left_small](images/tour/focus_left_small.png)
 
 You are almost certainly bored by now so let's bring some clients into the game.
 
@@ -75,29 +74,29 @@ A common task is to open a new terminal.
 
 - F2 launches a new terminal.
 
-![t1_small](/images/tour/t1_small.png)
+![t1_small](images/tour/t1_small.png)
 
 Whenever you launch a program it will (by default) be displayed in the frame
 you had currently focused and its geometry will fit the geometry of this frame.
 To illustrate this move focus to the right frame again.
 
-![t1_fr_small](/images/tour/t1_fr_small.png)
+![t1_fr_small](images/tour/t1_fr_small.png)
 
 Pressing F2 again will launch another terminal and this time it appears in the
 right frame.
 
-![t12_small](/images/tour/t12_small.png)
+![t12_small](images/tour/t12_small.png)
 
 Another way of launching a program is the following.
 
 - F3 brings up the application launcher.
 
-![run_small](/images/tour/run_small.png)
+![run_small](images/tour/run_small.png)
 
 Simply type the name of the program you want to launch and press Return, just
 as in the terminal. 
 
-![run_scrot_small](/images/tour/run_scrot_small.png)
+![run_scrot_small](images/tour/run_scrot_small.png)
 
 The application launcher has support for basic completion and the usual
 readline bindings (CTRL+A to go to the beginning of the line and so on).
@@ -113,17 +112,17 @@ one of the basic rules of Notion is that a client will never alter the layout
 of the screen. Instead Notion will use tabs, just like your favorite web
 browser. Look at the situation from above.
 
-![t12_small](/images/tour/t12_small.png)
+![t12_small](images/tour/t12_small.png)
 
 Press F2 to launch another terminal.
 
-![t123_small](/images/tour/t123_small.png)
+![t123_small](images/tour/t123_small.png)
 
 You observe that the new terminal occupies the whole frame it was launched in.
 The title bar of the frame now consists of two tabs. Launch another terminal by
 pressing F2. 
 
-![t1234_small](/images/tour/t1234_small.png)
+![t1234_small](images/tour/t1234_small.png)
 
 Now the frame accommodates three tabs, each of which represents one terminal.
 You can switch between the tabs by either clicking on them or by one of the
@@ -134,18 +133,18 @@ following key bindings.
 
 So by pressing META+K P we bring back the third terminal we had launched.
 
-![t1234_f3_small](/images/tour/t1234_f3_small.png)
+![t1234_f3_small](images/tour/t1234_f3_small.png)
 
 There is one other way to select a tab.
 
 - META+K puts a little number next to the title of each tab. Pressing this
   number immediately selects the corresponding tab.
 
-![tabnumbers_small](/images/tour/tabnumbers_small.png)
+![tabnumbers_small](images/tour/tabnumbers_small.png)
 
 Pressing 1 will select the first tab.
 
-![t1234_f2_small](/images/tour/t1234_f2_small.png)
+![t1234_f2_small](images/tour/t1234_f2_small.png)
 
 ##Moving a client between frames
 
@@ -165,13 +164,13 @@ The latter 2 methods are described in more detail in the following sections:
 
 So in the situation above press META+T.
 
-![tagged_small](/images/tour/tagged_small.png)
+![tagged_small](images/tour/tagged_small.png)
 
 You'll notice a little anchor on the upper right corner of our second terminal.
 It indicates that this client is currently tagged. Now move the focus to the
 first frame and press META+K A.
 
-![attached2_small](/images/tour/attached2_small.png)
+![attached2_small](images/tour/attached2_small.png)
 
 As you see the second terminal has been attached to the first frame. 
 
@@ -180,13 +179,13 @@ The second method to attach is the following.
 
 - META+A brings up the "attach client" query.
 
-![attach_small](/images/tour/attach_small.png)
+![attach_small](images/tour/attach_small.png)
 
 Simply type the content of the title bar of the client you want to attach and
 hit Return. So typing the number "3" and hitting Return will attach our third
 terminal.
 
-![attached23_small](/images/tour/attached23_small.png)
+![attached23_small](images/tour/attached23_small.png)
 
 Like all queries, this one also supports tab completion.
 
@@ -199,7 +198,7 @@ workspaces in the Notion terminology.
 So after pressing META+F9 you will again be greeted with the view familiar from
 the beginning of this tour.
 
-![focus_left_small](/images/tour/focus_left_small.png)
+![focus_left_small](images/tour/focus_left_small.png)
 
 You have just created a new workspace. Each workspace has its own layout,
 defaulting to a simple horizontal split. Switching between the different
@@ -218,7 +217,7 @@ a client between frames on different workspaces.
 ##Creating your own layout
 Let's return to the layout we've started with.
 
-![focus_left_small](/images/tour/focus_left_small.png)
+![focus_left_small](images/tour/focus_left_small.png)
 
 ###Creating new splits
 There are three basic commands to alter the layout and create your own.
@@ -229,11 +228,11 @@ There are three basic commands to alter the layout and create your own.
 
 So pressing META+S once will introduce a new vertical split in the left frame. 
 
-![vertical_split_small](/images/tour/vertical_split_small.png)
+![vertical_split_small](images/tour/vertical_split_small.png)
 
 Using these bindings you can introduce arbitrarily complicated layouts.
 
-![complicated_small](/images/tour/complicated_small.png)
+![complicated_small](images/tour/complicated_small.png)
 
 This particular layout will be of limited use, but you get the idea. :) 
 
@@ -376,7 +375,7 @@ winprop is supposed to apply to. Every window has a "class" name and an
 mouse button on the Notion title bar of one of your browser windows. A little
 menu will pop up from which you can choose the point "Window info".
 
-![wininfo](/images/tour/wininfo.png)
+![wininfo](images/tour/wininfo.png)
 
 This will open a window containing, among other information, the class name and
 the instance name we are looking for. In the case of Firefox you should see
